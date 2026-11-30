@@ -1,0 +1,6 @@
+# dsh-decision-record bundle layer: register the decision_record tool.
+- insert:
+    - id: dsh-decision-record
+      name: dsh-decision-record
+      config:
+        maxDecisions: 20
