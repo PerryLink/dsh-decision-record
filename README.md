@@ -2,6 +2,9 @@
 
 [![DSH compatibility](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/PerryLink/dsh-plugin-ci/main/compatibility/badge.json)](https://github.com/PerryLink/dsh-plugin-ci/blob/main/compatibility/README.md)
 
+> **Status:** npm publication is pending. Install from GitHub:
+> `dsh plugin add github:PerryLink/dsh-decision-record`.
+
 Turn a session into an **architecture decision record** — the "why" that the
 timeline does not keep.
 
