@@ -5,6 +5,8 @@
 > **Status:** npm publication is pending. Install from GitHub:
 > `dsh plugin add github:PerryLink/dsh-decision-record`.
 
+![dsh-decision-record ADR preview](docs/preview.svg)
+
 Turn a session into an **architecture decision record** — the "why" that the
 timeline does not keep.
 
