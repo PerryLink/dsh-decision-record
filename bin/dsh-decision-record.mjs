@@ -6,6 +6,7 @@ function usage() {
   return `Usage:
   dsh-decision-record session <session.jsonl> [--title T] [--out FILE] [--json]
   dsh-decision-record text <input.md> [--title T] [--json]
+  Add [--template madr] for MADR section names.
 `
 }
 
@@ -23,6 +24,7 @@ function main() {
     if (value === '--title') options.title = args.shift()
     else if (value === '--out') options.out = args.shift()
     else if (value === '--json') options.json = true
+    else if (value === '--template') options.template = args.shift()
     else if (value === '--help' || value === '-h') options.help = true
     else if (value.startsWith('--')) throw new Error(`unknown option: ${value}`)
     else positional.push(value)
@@ -38,7 +40,7 @@ function main() {
     ? messagesFromJsonl(text)
     : [{ role: 'user', text, index: 0 }]
   const record = recordFromMessages(messages, { title: options.title ?? input })
-  const output = options.json ? JSON.stringify(record, null, 2) : formatRecord(record)
+  const output = options.json ? JSON.stringify(record, null, 2) : formatRecord(record, options.template === 'madr' ? 'madr' : 'nygard')
   if (options.out) writeFileSync(options.out, `${output}\n`)
   else console.log(output)
 }

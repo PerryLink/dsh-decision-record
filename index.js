@@ -39,6 +39,7 @@ function makeTool() {
       properties: {
         title: { type: 'string', description: 'Record title; defaults to the session id.' },
         format: { type: 'string', enum: ['markdown', 'json'], description: 'Output format.' },
+        template: { type: 'string', enum: ['nygard', 'madr'], description: 'ADR template.' },
         maxDecisions: { type: 'integer', description: 'Maximum decisions to emit (default 20).' },
       },
     },
@@ -61,7 +62,7 @@ function makeTool() {
         return {
           ok: true,
           count: record.decisions.length,
-          ...(args.format === 'json' ? { record } : { markdown: formatRecord(record) }),
+          ...(args.format === 'json' ? { record } : { markdown: formatRecord(record, args.template === 'madr' ? 'madr' : 'nygard') }),
         }
       } catch (error) {
         return { ok: false, error: String(error?.message ?? error) }

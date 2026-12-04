@@ -34,6 +34,15 @@ test('formatRecord emits an ADR-shaped markdown document', () => {
   assert.match(markdown, /Alternatives/)
 })
 
+test('formatRecord supports the MADR template', () => {
+  const record = recordFromMessages([{ role: 'user', text: 'We decided to use SQLite instead of JSONL because it is queryable.', index: 0 }])
+  const markdown = formatRecord(record, 'madr')
+  assert.match(markdown, /## D1/)
+  assert.match(markdown, /### Context and Problem Statement/)
+  assert.match(markdown, /### Considered Options/)
+  assert.match(markdown, /### Decision Outcome/)
+})
+
 test('messagesFromJsonl reads DSH event rows', () => {
   const jsonl = [
     JSON.stringify({ type: 'user/message', data: { content: 'We need a loader.' } }),

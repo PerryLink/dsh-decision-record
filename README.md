@@ -27,7 +27,11 @@ record.
 ```sh
 dsh-decision-record session session.jsonl --title "Adopt Cordis microkernel"
 dsh-decision-record text notes.md --json
+dsh-decision-record session session.jsonl --template madr
 ```
+
+`--template madr` switches to MADR section names; the default `nygard` output
+stays unchanged. The runtime tool accepts `"template": "madr"`.
 
 The session input is JSONL with `user/message` / `assistant/message` events
 (the DSH session export format). `text` treats the whole file as one message.

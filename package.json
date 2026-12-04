@@ -1,6 +1,6 @@
 {
   "name": "dsh-decision-record",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Turn a DeepSeek Harness session into architecture decision records: decisions, context, alternatives, consequences and evidence.",
   "type": "module",
   "main": "./index.js",
