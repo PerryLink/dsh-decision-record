@@ -9,6 +9,14 @@ Last verified on DeepSeek Harness `dsh-v0.3.0-rc.1` (2026-12-12).
 
 ![dsh-decision-record ADR preview](https://raw.githubusercontent.com/PerryLink/dsh-decision-record/main/docs/preview.svg)
 
+*Schematic preview (hand-drawn SVG of the CLI output), kept for external deep links — not a screenshot.*
+
+**Real DSH Web UI screenshot** (captured on 2026-12-13 with `dsh web` after installing this package into an isolated `DSH_HOME` via `dsh plugin --profile web add`: the Plugins → Installed plugin detail page, showing the name, version and component status `1 total · 1 running`):
+
+![dsh-decision-record real DSH Web UI screenshot: the Plugins → Installed plugin detail page showing the name dsh-decision-record, version v0.1.7 and component status 1 total · 1 running](https://raw.githubusercontent.com/PerryLink/dsh-decision-record/main/docs/assets/dsh-decision-record-plugins-card-2026-12-13.png)
+
+*This image is a real DSH Web UI screenshot, not a render; the `docs/preview.svg` above is a hand-drawn schematic preview.*
+
 Turn a session into an **architecture decision record** — the "why" that the
 timeline does not keep.
 

@@ -2,6 +2,12 @@
 
 ## [Unreleased]
 
+## [0.1.7] - 2026-12-13
+
+### Changed
+
+- Images: add a **real DSH Web UI screenshot** of the installed plugin — the Plugins → Installed detail page captured from an isolated `DSH_HOME` (`dsh plugin --profile web add`, then `dsh web`), showing the name, the v0.1.7 version badge, the package id, the description, the enable toggle and the `1 total · 1 running` Components status with the first component row. The README links `docs/assets/dsh-decision-record-plugins-card-2026-12-13.png`; the hand-drawn `docs/preview.svg` stays as a schematic preview. `capture.json` and `screenshots.json` record the real capture (command, selectors, assertions, SHA-256). No code/API change.
+
 ## [0.1.6] - 2026-12-13
 
 ### Changed

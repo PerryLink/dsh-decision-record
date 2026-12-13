@@ -1,0 +1,36 @@
+[
+  {
+    "path": "docs/assets/dsh-decision-record-plugins-card-2026-12-13.png",
+    "kind": "plugins-card",
+    "real": true,
+    "illustrative": false,
+    "alt": "dsh-decision-record real DSH Web UI screenshot: the Plugins -> Installed plugin detail page showing the name dsh-decision-record, version v0.1.7 and component status 1 total · 1 running",
+    "caption": "Real DSH Web UI screenshot (not a render): the Plugins -> Installed plugin detail page after installing the package into an isolated DSH_HOME; the header shows the name \"dsh-decision-record\", the version badge v0.1.7, the package id, the description and the enable toggle, and the Components section reports \"1 total · 1 running\" with the first component row.",
+    "captured_at": "2026-12-13T23:35:40+08:00",
+    "command": "dsh plugin --profile web add <repo>; dsh web --no-open --port <port>; playwright click Plugins -> Installed card -> detail page",
+    "selector": "button.CHBlSW_panelRow[hasText=\"Plugins\"] -> [data-plugin-package=\"dsh-decision-record\"] -> detail page .yiI2Ha_pageBody",
+    "dsh_version": "0.3.0-rc.1",
+    "dsh_build": "0.3.0-rc.1-bb6cdc3-dirty",
+    "browser": "Chromium (Playwright 1.61.1), headless, --no-sandbox, 1440x900 @1x",
+    "viewport": "1440x900",
+    "display_name": "dsh-decision-record",
+    "version_displayed": "v0.1.7",
+    "components": "1 total · 1 running",
+    "assertions": {
+      "installed_card_present": true,
+      "detail_page_opened": true,
+      "name_matches_card": true,
+      "version_badge": "v0.1.7",
+      "package_id_matches": true,
+      "bundle_toggle_enabled": true,
+      "components": "1 total · 1 running",
+      "components_all_running": true,
+      "first_component_row_running": true,
+      "png_1440x900": true,
+      "png_bytes_le_400k": true,
+      "page_errors": []
+    },
+    "image_sha256": "27ed9c87613edcdcb3d3cab9250467c902db5a225b586dc7e1db8c332503fa4f",
+    "image_bytes": 84455
+  }
+]

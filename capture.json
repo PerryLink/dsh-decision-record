@@ -1,0 +1,81 @@
+{
+  "schema": "dsh-capture/v1",
+  "repository": "dsh-decision-record",
+  "kind": "real-dsh-web-ui",
+  "real": true,
+  "captured_at": "2026-12-13T23:35:40+08:00",
+  "host": {
+    "dsh_version": "0.3.0-rc.1",
+    "dsh_build": "0.3.0-rc.1-bb6cdc3-dirty",
+    "browser": "Chromium (Playwright 1.61.1) headless, --no-sandbox",
+    "viewport": "1440x900",
+    "device_scale_factor": 1
+  },
+  "install": {
+    "command": "DSH_HOME=<isolated mktemp dir> dsh plugin --profile web add --registry=https://registry.npmjs.org file:/mnt/d/Projects/dsh/plugins/dsh-decision-record",
+    "flavor": "file: local path (pnpm copies the package into the isolated profile)",
+    "profile": "web",
+    "isolation": "fresh mktemp DSH_HOME per run; the root ~/.dsh is never written; the token is read from the server log and never echoed"
+  },
+  "serve": {
+    "command": "DSH_HOME=<same isolated dir> dsh web --no-open --port 3563"
+  },
+  "capture": {
+    "url": "http://127.0.0.1:3563/?token=<redacted>",
+    "selector_path": [
+      "button.CHBlSW_panelRow (text \"Plugins\")",
+      "[data-plugin-package=\"dsh-decision-record\"]",
+      "detail page: .yiI2Ha_pageBody (scrolled 62px); .yiI2Ha_sectionHead .yiI2Ha_sectionCount; .yiI2Ha_row[data-plugin-row=\"include:dsh-decision-record\"]"
+    ],
+    "screenshot": "docs/assets/dsh-decision-record-plugins-card-2026-12-13.png",
+    "screenshot_sha256": "27ed9c87613edcdcb3d3cab9250467c902db5a225b586dc7e1db8c332503fa4f"
+  },
+  "assertions": {
+    "installed_card_present": true,
+    "detail_page_url": "plugin dsh-decision-record detail",
+    "display_name": "dsh-decision-record",
+    "version_badge": "v0.1.7",
+    "package_id_shown": "dsh-decision-record",
+    "description_shown": "Turn a DeepSeek Harness session into architecture decision records: decisions, context, alternatives, consequences and evidence.",
+    "components": "1 total · 1 running",
+    "current_version_text": "Current version | 0.1.7",
+    "components_total": 1,
+    "components_running": 1,
+    "bundle_toggle": {
+      "label": "Enable dsh-decision-record",
+      "checked": "true"
+    },
+    "first_component_row": {
+      "id": "dsh-decision-record",
+      "module": "Turn a DeepSeek Harness session into architecture decision records: decisions, context, alternatives, consequences and evidence.",
+      "state": "Running",
+      "data_plugin_row": "include:dsh-decision-record"
+    },
+    "readme_images_decoded": [
+      {
+        "src": "https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/PerryLink/dsh-plugin-ci/main/compatibility/badge.json",
+        "naturalWidth": 238
+      },
+      {
+        "src": "https://raw.githubusercontent.com/PerryLink/dsh-decision-record/main/docs/preview.svg",
+        "naturalWidth": 920
+      }
+    ],
+    "geometry_px": {
+      "title_y": 87,
+      "version_y": 92,
+      "packageId_y": 123,
+      "desc_y": 149,
+      "toggle_y": 32,
+      "count_y": 804,
+      "rowId_y": 848,
+      "rowModule_y": 870
+    },
+    "png": "1440x900",
+    "png_bytes": 84455,
+    "page_errors": []
+  },
+  "screenshots": [
+    "docs/assets/dsh-decision-record-plugins-card-2026-12-13.png"
+  ]
+}
