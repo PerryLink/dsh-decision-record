@@ -49,5 +49,9 @@
   "author": {
     "name": "PerryLink",
     "url": "https://github.com/PerryLink"
+  },
+  "homepage": "https://github.com/PerryLink/dsh-decision-record#readme",
+  "bugs": {
+    "url": "https://github.com/PerryLink/dsh-decision-record/issues"
   }
 }
