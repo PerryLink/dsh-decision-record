@@ -9,7 +9,7 @@
 ![dsh-decision-record 在 DeepSeek Harness Web UI 中的真实插件详情页截图](docs/assets/dsh-decision-record-plugins-card-2026-12-13.png)
 
 <!-- automd:compat -->
-DSH `>=0.4.0-alpha.1 <0.5.0-0` · Node `>=24.9.0 <25` · MIT · Zero runtime dependencies
+DSH `>=0.4.0-alpha.1 <0.5.0-0` · Node `>=24.9.0 <25` · Apache-2.0 · Zero runtime dependencies
 <!-- /automd:compat -->
 
 <!-- automd:npm-downloads -->
@@ -99,8 +99,8 @@ dsh-decision-record session session.jsonl --title "Adopt Cordis microkernel"
 ## 开发与许可证
 
 - 本地验证：`pnpm test`（`node --test tests/*.test.mjs`）
-- 许可证：MIT（见 [LICENSE](LICENSE)）
+- 许可证：Apache-2.0（见 [LICENSE](LICENSE)）
 
 <!-- automd:footer -->
-© PerryLink · MIT · [GitHub](https://github.com/PerryLink/dsh-decision-record)
+© PerryLink · Apache-2.0 · [GitHub](https://github.com/PerryLink/dsh-decision-record)
 <!-- /automd:footer -->
