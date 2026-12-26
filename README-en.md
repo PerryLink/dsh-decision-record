@@ -20,7 +20,7 @@ DSH `>=0.4.0-alpha.1 <0.5.0-0` · Node `>=24.9.0 <25` · Apache-2.0 · Zero runt
 
 DeepSeek Harness timelines record *what* happened; `dsh-decision-record` captures *why*. It scans user and assistant messages using deterministic English and Chinese decision cues to produce a Markdown or JSON ADR draft (supporting both `nygard` and `madr` templates) with reproducible output and zero model calls.
 
-> **Publication status**: npm release is pending; install from GitHub via `dsh plugin add github:PerryLink/dsh-decision-record`.
+> **Publication status**: npm release is pending; install from GitHub via `dsh plugin --profile <name> add github:PerryLink/dsh-decision-record`.
 
 ## Quick Start
 
@@ -33,7 +33,10 @@ dsh plugin --profile <profile> add github:PerryLink/dsh-decision-record
 2. Verify registration or run the CLI on an exported session JSONL:
 
 ```sh
+# macOS / Linux
 dsh --profile <profile> --dump-config | grep dsh-decision-record
+# Windows PowerShell
+dsh --profile <profile> --dump-config | Select-String dsh-decision-record
 dsh-decision-record session session.jsonl --title "Adopt Cordis microkernel"
 ```
 

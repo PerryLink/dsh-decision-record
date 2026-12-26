@@ -20,7 +20,7 @@ DSH `>=0.4.0-alpha.1 <0.5.0-0` · Node `>=24.9.0 <25` · Apache-2.0 · Zero runt
 
 DeepSeek Harness 的时间线记录了“发生了什么”，`dsh-decision-record` 则补充“为什么这样做”。插件通过确定性中英文线索词扫描会话中的用户与助手消息，输出包含决策句、上下文、备选方案、后果风险与原消息证据的 Markdown ADR 初稿（支持 `nygard` 与 `madr` 模板），同一份会话每次运行结果完全一致。
 
-> **发布状态**：npm 发布待定，当前建议通过 GitHub 渠道安装（`dsh plugin add github:PerryLink/dsh-decision-record`）。
+> **发布状态**：npm 发布待定，当前建议通过 GitHub 渠道安装（`dsh plugin --profile <name> add github:PerryLink/dsh-decision-record`）。
 
 ## 快速上手
 
@@ -33,7 +33,10 @@ dsh plugin --profile <profile> add github:PerryLink/dsh-decision-record
 2. 验证挂载或在本地使用 CLI 扫描导出的会话 JSONL：
 
 ```sh
+# macOS / Linux
 dsh --profile <profile> --dump-config | grep dsh-decision-record
+# Windows PowerShell
+dsh --profile <profile> --dump-config | Select-String dsh-decision-record
 dsh-decision-record session session.jsonl --title "Adopt Cordis microkernel"
 ```
 
