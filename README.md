@@ -9,7 +9,7 @@
 ![dsh-decision-record 在 DeepSeek Harness Web UI 中的真实插件详情页截图](docs/assets/dsh-decision-record-plugins-card-2026-12-13.png)
 
 <!-- automd:compat -->
-DSH `>=0.4.0-rc.1 <0.5.0-0` · Node `>=24.9.0 <25` · Apache-2.0 · Zero runtime dependencies
+DSH `>=0.4.0-rc.1 <0.5.0-0` · Node `>=24.9.0 <25 || >=26.13.1` · Apache-2.0 · Zero runtime dependencies
 <!-- /automd:compat -->
 
 <!-- automd:npm-downloads -->
@@ -90,7 +90,7 @@ dsh-decision-record session session.jsonl --title "Adopt Cordis microkernel"
 ## 兼容性
 
 - **DeepSeek Harness**：`>=0.4.0-rc.1 <0.5.0-0`
-- **Node.js**：`>=24.9.0 <25`（零运行时依赖）
+- **Node.js**：`>=24.9.0 <25 || >=26.13.1`（零运行时依赖）
 
 ## 扩展与进阶
 
