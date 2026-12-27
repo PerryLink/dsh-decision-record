@@ -24,7 +24,7 @@ const OUTPUT_SCHEMA = {
   },
 }
 
-function makeTool() {
+function makeTool(fiberSignal) {
   return {
     name: 'decision_record',
     description: [
@@ -51,8 +51,11 @@ function makeTool() {
         return [{ type: 'text', text: value.markdown ?? `${value.count} decisions` }]
       },
     },
+    isConcurrencySafe: () => true,
     async execute(args, exec) {
       try {
+        const signal = exec?.signal && fiberSignal ? AbortSignal.any([exec.signal, fiberSignal]) : (exec?.signal ?? fiberSignal)
+        signal?.throwIfAborted()
         const session = exec?.agent?.session
         if (!session) throw new Error('decision_record must run inside an agent session')
         const messages = messagesFromSession(session)
@@ -73,7 +76,9 @@ function makeTool() {
 }
 
 export function apply(ctx) {
-  ctx.effect(() => ctx.tools.register(makeTool()), 'dsh-decision-record: decision_record tool')
+  const fiberSignal = ctx?.fiber?.signal
+  if (fiberSignal?.aborted) return
+  ctx.effect(() => ctx.tools.register(makeTool(fiberSignal)), 'dsh-decision-record: decision_record tool')
 }
 
 export { extractDecisions, formatRecord, messagesFromSession, recordFromMessages }
