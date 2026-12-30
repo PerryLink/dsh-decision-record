@@ -24,16 +24,36 @@ const OUTPUT_SCHEMA = {
   },
 }
 
-function makeTool(fiberSignal) {
+/** Leak-free abort signal combiner (avoids `AbortSignal.any` listener leaks on long-lived fibers). */
+function withScopedAbort(signals, fn) {
+  const active = signals.filter(Boolean)
+  if (active.length === 0) return fn(undefined)
+  if (active.length === 1) return fn(active[0])
+  const controller = new AbortController()
+  const onAbort = (src) => () => {
+    if (!controller.signal.aborted) controller.abort(src.reason)
+  }
+  const cleanups = []
+  for (const s of active) {
+    if (s.aborted) {
+      controller.abort(s.reason)
+      break
+    }
+    const handler = onAbort(s)
+    s.addEventListener('abort', handler, { once: true })
+    cleanups.push(() => s.removeEventListener('abort', handler))
+  }
+  const cleanup = () => {
+    for (const off of cleanups) off()
+  }
+  return Promise.resolve().then(() => fn(controller.signal)).finally(cleanup)
+}
+
+function makeTool(fiber) {
+  const fiberSignal = fiber?.signal
   return {
     name: 'decision_record',
-    description: [
-      'Generate an architecture decision record from the current session (dsh-decision-record).',
-      '',
-      'Scans user and assistant messages for decision cues (决定/采用/放弃/取舍/choose/instead of),',
-      'and returns decisions with context, alternatives, consequences and message evidence.',
-      'Deterministic; no model call. Returns Markdown by default, or JSON with format=json.',
-    ].join('\n'),
+    description: 'Extract deterministic architecture decision records (ADR) from session messages (Markdown or JSON; no model call).',
     parameters: {
       type: 'object',
       additionalProperties: false,
@@ -53,32 +73,33 @@ function makeTool(fiberSignal) {
     },
     isConcurrencySafe: () => true,
     async execute(args, exec) {
-      try {
-        const signal = exec?.signal && fiberSignal ? AbortSignal.any([exec.signal, fiberSignal]) : (exec?.signal ?? fiberSignal)
-        signal?.throwIfAborted()
-        const session = exec?.agent?.session
-        if (!session) throw new Error('decision_record must run inside an agent session')
-        const messages = messagesFromSession(session)
-        const record = recordFromMessages(messages, {
-          title: typeof args.title === 'string' && args.title.trim() ? args.title.trim() : `Session ${session.id ?? 'unknown'}`,
-          maxDecisions: Number.isInteger(args.maxDecisions) ? args.maxDecisions : 20,
-        })
-        return {
-          ok: true,
-          count: record.decisions.length,
-          ...(args.format === 'json' ? { record } : { markdown: formatRecord(record, args.template === 'madr' ? 'madr' : 'nygard') }),
+      return withScopedAbort([exec?.signal, fiberSignal], async (signal) => {
+        try {
+          signal?.throwIfAborted()
+          const session = exec?.agent?.session
+          if (!session) throw new Error('decision_record must run inside an agent session')
+          const messages = messagesFromSession(session)
+          const record = recordFromMessages(messages, {
+            title: typeof args.title === 'string' && args.title.trim() ? args.title.trim() : `Session ${session.id ?? 'unknown'}`,
+            maxDecisions: Number.isInteger(args.maxDecisions) ? args.maxDecisions : 20,
+          })
+          return {
+            ok: true,
+            count: record.decisions.length,
+            ...(args.format === 'json' ? { record } : { markdown: formatRecord(record, args.template === 'madr' ? 'madr' : 'nygard') }),
+          }
+        } catch (error) {
+          return { ok: false, error: String(error?.message ?? error) }
         }
-      } catch (error) {
-        return { ok: false, error: String(error?.message ?? error) }
-      }
+      })
     },
   }
 }
 
 export function apply(ctx) {
-  const fiberSignal = ctx?.fiber?.signal
-  if (fiberSignal?.aborted) return
-  ctx.effect(() => ctx.tools.register(makeTool(fiberSignal)), 'dsh-decision-record: decision_record tool')
+  const fiber = ctx?.fiber
+  if (fiber?.isDisposed === true || fiber?.isLive === false || fiber?.signal?.aborted) return
+  ctx.effect(() => ctx.tools.register(makeTool(fiber)), 'dsh-decision-record: decision_record tool')
 }
 
 export { extractDecisions, formatRecord, messagesFromSession, recordFromMessages }

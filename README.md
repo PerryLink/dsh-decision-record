@@ -9,7 +9,7 @@
 ![dsh-decision-record 在 DeepSeek Harness Web UI 中的真实插件详情页截图](docs/assets/dsh-decision-record-plugins-card-2026-12-13.png)
 
 <!-- automd:compat -->
-DSH `>=0.4.0-rc.1 <0.5.0-0` · Node `>=24.9.0 <25 || >=26.13.1` · Apache-2.0 · Zero runtime dependencies
+DSH `>=0.4.0-rc.1 <0.5.0-0`（兼容 `0.4.1-alpha.1` PTC 默认模式） · Node `^24.22.3 || >=26.13.1` · Apache-2.0 · 零运行时依赖
 <!-- /automd:compat -->
 
 <!-- automd:npm-downloads -->
@@ -19,7 +19,7 @@ DSH `>=0.4.0-rc.1 <0.5.0-0` · Node `>=24.9.0 <25 || >=26.13.1` · Apache-2.0 ·
 
 ### 装完后第一句试试
 
-> 使用 dsh-decision-record 对当前工作区执行一次快速检查并输出结构化摘要。
+> 用 `decision_record` 从当前会话提炼一份 MADR 模板的架构决策记录（ADR）初稿，并附上对应原消息证据。
 
 ## 简介
 
@@ -89,8 +89,8 @@ dsh-decision-record session session.jsonl --title "Adopt Cordis microkernel"
 
 ## 兼容性
 
-- **DeepSeek Harness**：`>=0.4.0-rc.1 <0.5.0-0`
-- **Node.js**：`>=24.9.0 <25 || >=26.13.1`（零运行时依赖）
+- **DeepSeek Harness**：`>=0.4.0-rc.1 <0.5.0-0`（兼容 `0.4.1-alpha.1` PTC 默认模式）
+- **Node.js**：`^24.22.3 || >=26.13.1`（零运行时依赖）
 
 ## 扩展与进阶
 
