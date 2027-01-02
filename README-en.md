@@ -1,109 +1,46 @@
 # dsh-decision-record
 
-[![DSH plugin](https://img.shields.io/badge/dsh--plugin-✅-green)](https://github.com/topics/dsh-plugin)
+[简体中文](README.md) | **English** | [繁體中文](README-zh-TW.md) | [日本語](README-ja.md) | [한국어](README-ko.md) | [हिन्दी](README-hi.md) | [Español](README-es.md) | [Português](README-pt.md) | [Français](README-fr.md) | [Deutsch](README-de.md) | [Русский](README-ru.md)
 
-[简体中文](README.md) | English
+Deterministic Architecture Decision Record (ADR) extractor for **DeepSeek Harness (DSH 0.3/0.4.x)**. With zero LLM calls and zero runtime dependencies, it scans live sessions or exported JSONL/text files using bilingual cues to extract decisions, context, alternatives, consequences, and verbatim message evidence in `nygard` or `madr` format.
 
-**Deterministically turn a DeepSeek Harness session into an architecture decision record (ADR) draft: extracts decisions, context, alternatives, consequences, and evidencing messages with zero model calls.**
+## Installation
 
-![dsh-decision-record installed plugin card in DeepSeek Harness Web UI](docs/assets/dsh-decision-record-plugins-card-2026-12-13.png)
-
-<!-- automd:compat -->
-DSH `>=0.4.0-rc.1 <0.5.0-0` · Node `>=24.9.0 <25 || >=26.13.1` · Apache-2.0 · Zero runtime dependencies
-<!-- /automd:compat -->
-
-<!-- automd:npm-downloads -->
-> npm total downloads: **739** (2026-12-19 to 2026-12-21, [official API](https://api.npmjs.org/downloads/point/2026-12-19:2026-12-21/dsh-decision-record); raw npm count incl. CI/mirrors/bots)
-<!-- /automd:npm-downloads -->
-
-## Overview
-
-DeepSeek Harness timelines record *what* happened; `dsh-decision-record` captures *why*. It scans user and assistant messages using deterministic English and Chinese decision cues to produce a Markdown or JSON ADR draft (supporting both `nygard` and `madr` templates) with reproducible output and zero model calls.
-
-> **Publication status**: npm release is pending; install from GitHub via `dsh plugin --profile <name> add github:PerryLink/dsh-decision-record`.
-
-## Quick Start
-
-1. Install from GitHub:
-
-```sh
-dsh plugin --profile <profile> add github:PerryLink/dsh-decision-record
+```bash
+dsh plugin --profile <profile> add dsh-decision-record
 ```
 
-2. Verify registration or run the CLI on an exported session JSONL:
+- **Compatibility**: DeepSeek Harness `>=0.3.0-rc.4 <0.4.0-0 || >=0.4.0-alpha.1 <0.5.0-0` (compatible with `0.4.1-alpha.1` default PTC mode), Node.js `^24.22.3 || >=26.13.1`.
+- **Ecosystem Pairing**: Produces editable ADR drafts for engineers; pair with `dsh-adr-check` for structural ADR linting.
 
-```sh
-# macOS / Linux
-dsh --profile <profile> --dump-config | grep dsh-decision-record
-# Windows PowerShell
-dsh --profile <profile> --dump-config | Select-String dsh-decision-record
-dsh-decision-record session session.jsonl --title "Adopt Cordis microkernel"
-```
+## Tools & CLI
 
-3. Call the `decision_record` tool inside any DSH session to draft an ADR. To uninstall, run `dsh plugin --profile <profile> remove dsh-decision-record`.
-
-## Core Capabilities
-
-- **Deterministic cue extraction**: Scans messages for English and Chinese decision cues without calling an LLM, guaranteeing identical output for identical sessions.
-- **Nygard & MADR templates**: Defaults to Nygard sections and supports `--template madr` (CLI) or `"template": "madr"` (tool).
-- **Runtime tool & standalone CLI**: Registers the `decision_record` tool for live sessions and ships the `dsh-decision-record` CLI for exported JSONL sessions and plain text notes.
-- **Evidence traceability**: Attaches the originating message as evidence for each extracted decision.
-
-## How It Works
-
-The runtime tool reads `exec.agent.session.deriveMessages()`, detects decision sentences via English (`decided`, `choose/chose`, `adopt`, `switch to`, `trade-off`, `rejected`) and Chinese (`决定`, `采用`, `改用`, `放弃`, `权衡`, `拍板`) cues, gathers surrounding alternatives and consequences via secondary cue sets, and renders a Markdown or JSON draft.
-
-## Commands, Tools & UI
+This plugin provides 1 runtime tool and 1 CLI (no standalone Web UI):
 
 | Component | Entrypoint | Purpose |
-|---|---|---|
-| Runtime tool | `decision_record` | Extracts an ADR draft from the active session (`format`, `maxDecisions`, `template`) |
-| CLI session mode | `dsh-decision-record session <file.jsonl>` | Scans DSH session JSONL exports (`user/message`, `assistant/message`) |
-| CLI text mode | `dsh-decision-record text <notes.md> --json` | Treats a plain text file as one message and emits JSON |
+| --- | --- | --- |
+| Runtime Tool | `decision_record` | Extracts an ADR draft directly from the active session (`format`, `maxDecisions`, `template`). |
+| CLI Session Mode | `dsh-decision-record session <file.jsonl>` | Parses exported `user/message` and `assistant/message` JSONL sessions into an ADR draft. |
+| CLI Text Mode | `dsh-decision-record text <notes.md> --json` | Extracts decisions from a plain text or Markdown note and outputs JSON or Markdown. |
+
+## Typical Workflow
+
+1. **In-Session Extraction**: Call `decision_record` with `"template": "madr"` to draft an MADR document backed by verbatim evidence.
+2. **Offline CLI Scan**: Run `dsh-decision-record session session.jsonl --title "Adopt Cordis microkernel"` on exported logs.
+3. **Human Review**: Verify each extracted decision against its cited message excerpt before committing to your ADR archive.
 
 ## Configuration
 
-No Cordis config keys are required. See [docs/configuration.md](docs/configuration.md) for tool parameters, CLI flags, and cue lists.
+Mounted via `cordis.patch.yml` with no extra plugin configuration keys required. See [docs/configuration.md](docs/configuration.md) for tool arguments, CLI flags, and bilingual cue lists.
 
-```yaml
-- insert:
-    - id: dsh-decision-record
-      name: dsh-decision-record
-```
+## Security & Privacy
 
-## Security Boundaries, Permissions & Known Limitations
+- **Zero Network & Zero LLM Calls**: The runtime tool `decision_record` reads in-memory session messages only, with zero disk I/O and zero outbound network calls.
+- **Explicit CLI Writes**: The CLI writes to disk only when `--out` is explicitly passed and never touches host `plugin:timeline` or session logs.
 
-- **Zero network & zero model calls**: The runtime tool reads only in-memory session messages with no filesystem writes or network requests.
-- **Explicit CLI writes**: The CLI writes files only when `--out` is passed and never modifies `plugin:timeline` or session logs.
-- **Draft output**: Rule-based cues can yield false positives; treat output as a human-editable first draft rather than a final verdict.
+## Documentation & License
 
-## Compatibility
-
-- **DeepSeek Harness**: `>=0.4.0-rc.1 <0.5.0-0`
-- **Node.js**: `>=24.9.0 <25 || >=26.13.1` (zero runtime dependencies)
-
-## Extensions & Advanced Usage
-
-Generate MADR drafts during handoffs with `dsh-decision-record session session.jsonl --template madr --out docs/adr/0001.md` and pair with `dsh-adr-check` to validate ADR structure before committing.
-
-## FAQ
-
-- **Does generating an ADR consume model tokens?**
-  No. Extraction is purely deterministic and makes zero LLM calls.
-- **Does it work on Chinese sessions?**
-  Yes. Built-in cues cover both English and Chinese decision phrasing.
-- **How does this relate to `dsh-adr-check`?**
-  `dsh-decision-record` drafts ADRs from sessions; `dsh-adr-check` validates the structure of existing ADRs.
-
-## Ecosystem & Interoperability
-
-Part of the PerryLink DeepSeek Harness plugin family for session handoff and engineering governance. See the full 99-plugin catalog in [docs/family.md](docs/family.md).
-
-## Development & License
-
-- Local verification: `pnpm test` (`node --test tests/*.test.mjs`)
+- Chinese Market Listing: [docs/MARKET-zh.md](docs/MARKET-zh.md) · English Market Listing: [docs/MARKET-en.md](docs/MARKET-en.md)
+- Configuration & Cue Lists: [docs/configuration.md](docs/configuration.md) · Compatibility: [docs/compatibility.md](docs/compatibility.md)
+- Screenshot Storyboard: [docs/SCREENSHOT-STORYBOARD.md](docs/SCREENSHOT-STORYBOARD.md)
 - License: Apache-2.0 (see [LICENSE](LICENSE))
-
-<!-- automd:footer -->
-© PerryLink · Apache-2.0 · [GitHub](https://github.com/PerryLink/dsh-decision-record)
-<!-- /automd:footer -->

@@ -1,0 +1,8 @@
+{
+  "name": "dsh-decision-record",
+  "meta": {
+    "title": "Decision Record 会话提炼架构决策记录（ADR）",
+    "summary": "面向 DeepSeek Harness 的确定性 ADR 提炼插件：零模型调用，从当前会话或 JSONL/文本中提取决策句、上下文、备选方案、后果与原消息证据，支持 nygard 与 madr 双模板。",
+    "detail": "dsh-decision-record 为 DeepSeek Harness（DSH 0.3/0.4.x）提供 decision_record 运行时工具与 dsh-decision-record CLI（session / text 模式），基于中英文线索词确定性地将会话沉淀为可复现的架构决策记录初稿，零网络外联、零运行时依赖。详细市场说明见 docs/MARKET-zh.md。"
+  }
+}

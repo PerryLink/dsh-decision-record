@@ -1,0 +1,8 @@
+{
+  "name": "dsh-decision-record",
+  "meta": {
+    "title": "Decision Record Deterministic Session-to-ADR Extractor",
+    "summary": "Deterministically turns a DeepSeek Harness session into an Architecture Decision Record (ADR) draft with decisions, context, alternatives, consequences, and verbatim message evidence—zero LLM calls.",
+    "detail": "dsh-decision-record provides the decision_record runtime tool and the dsh-decision-record CLI (session and text modes) for DeepSeek Harness (DSH 0.3/0.4.x), extracting reproducible Nygard or MADR drafts using bilingual cue words with zero network calls and zero runtime dependencies. See docs/MARKET-en.md for full details."
+  }
+}
